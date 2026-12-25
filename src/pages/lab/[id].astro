@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InkDivider from '../../components/InkDivider.astro';
+import LabWidgets from '../../components/LabWidgets.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('lab');
+  return projects.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Lab · Taihua (Ray) Li`}
+  description={entry.data.summary}
+  currentPath="/lab"
+>
+  <a href="/lab" class="mono back-link">&larr; All Lab Micro-Projects</a>
+
+  <header>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.85rem;">
+      <span class="tag tag-cinnabar">{entry.data.category}</span>
+      <span class="tag">{entry.data.status}</span>
+    </div>
+    <h1 class="lab-h1">{entry.data.title}</h1>
+    <p class="lab-desc">{entry.data.summary}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;">
+      {entry.data.stack.map((tech) => (
+        <span class="tag">{tech}</span>
+      ))}
+    </div>
+    {(entry.data.repoUrl || entry.data.demoUrl) && (
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.15rem;">
+        {entry.data.demoUrl && (
+          <a href={entry.data.demoUrl} target="_blank" rel="noopener noreferrer" class="btn-ink">Live Demo &#8599;</a>
+        )}
+        {entry.data.repoUrl && (
+          <a href={entry.data.repoUrl} target="_blank" rel="noopener noreferrer" class="btn-paper">Source Repository &#8599;</a>
+        )}
+      </div>
+    )}
+  </header>
+
+  {entry.data.widget !== 'none' && <LabWidgets widget={entry.data.widget} />}
+
+  <InkDivider spacing="2rem" />
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: var(--cinnabar);
+  }
+
+  .lab-h1 {
+    font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .lab-desc {
+    font-size: 1.04rem;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+</style>

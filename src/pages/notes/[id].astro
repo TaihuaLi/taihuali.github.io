@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InkDivider from '../../components/InkDivider.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const formattedDate = entry.data.pubDate.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Taihua (Ray) Li`}
+  description={entry.data.summary}
+  currentPath="/notes"
+>
+  <a href="/notes" class="mono back-link">&larr; All Field Notes</a>
+
+  <header class="note-head">
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.85rem;">
+      <span class="tag tag-cinnabar">{entry.data.category}</span>
+      <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">{formattedDate}</span>
+      <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">&middot; {entry.data.readingTime}</span>
+      {entry.data.status === 'living-note' && <span class="tag">Living Note</span>}
+    </div>
+    <h1 class="note-title">{entry.data.title}</h1>
+    <p class="note-summary">{entry.data.summary}</p>
+    {entry.data.tags.length > 0 && (
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;">
+        {entry.data.tags.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </div>
+    )}
+  </header>
+
+  <InkDivider spacing="2rem" />
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: var(--cinnabar);
+  }
+
+  .note-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .note-summary {
+    font-size: 1.06rem;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+</style>

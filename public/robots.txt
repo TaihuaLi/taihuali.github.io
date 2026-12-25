@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taihuali.com/sitemap-index.xml

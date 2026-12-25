@@ -1,0 +1,562 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InkDivider from '../components/InkDivider.astro';
+
+const featuredWork = (await getCollection('work'))
+  .filter((w) => w.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const recentNotes = (await getCollection('notes'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const featuredLab = (await getCollection('lab'))
+  .filter((l) => l.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout
+  title="Taihua (Ray) Li — AI Outcome Customer Engineer & AI/ML Architect"
+  description="Taihua (Ray) Li — AI Outcome Customer Engineer at Google Cloud. Enterprise AI strategy, Agentic AI & AIOps, anonymized architecture case studies, field notes, and micro-projects."
+>
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="kicker">Chicago, IL &middot; Google Cloud</div>
+
+      <div class="hero-heading-group">
+        <h1 id="hero-title" class="hero-title">Taihua (Ray) Li</h1>
+        <p class="hero-subtitle">AI Outcome Customer Engineer &amp; Enterprise AI/ML Architect</p>
+      </div>
+
+      <p class="hero-lead">
+        I partner with C-suite stakeholders and engineering teams to turn cloud-native AI and agentic systems into measurable commercial outcomes — spanning executive strategy, data science operations, and production AIOps/MLOps architecture.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/work" class="btn-ink">
+          Case Studies <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/lab" class="btn-paper">Lab &amp; Notes</a>
+        <a href="/cv" class="btn-paper">CV</a>
+      </div>
+
+      <div class="hero-meta mono">
+        <div>Currently: Google Cloud</div>
+        <div>Previously: Turnberry &middot; Discover &middot; AWS &middot; CCC</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <picture>
+            <source srcset="/img/me.webp" type="image/webp" />
+            <img
+              src="/img/me.jpg"
+              alt="Portrait of Taihua (Ray) Li"
+              width="360"
+              height="430"
+              class="portrait-img"
+            />
+          </picture>
+        </div>
+        <div class="seal-stamp" title="Traditional Chinese seal for 李泰华 (Taihua Li)">
+          <img src="/img/seal.png" alt="Carved Chinese seal 李泰华" class="seal-blend" width="54" height="54" />
+        </div>
+      </div>
+
+      <!-- Subtle traditional Chinese stationery colophon (落款) on desktop -->
+      <div class="vertical-colophon hero-colophon" aria-hidden="true">
+        李泰华 &middot; 芝加哥
+      </div>
+    </div>
+  </section>
+
+  <!-- Quantified Track Record Strip (Public / Anonymized) -->
+  <section class="metrics-strip" aria-label="Career scale highlights">
+    <div class="metric-cell">
+      <div class="metric-val serif">12M+</div>
+      <div class="metric-label">Annual auto insurance claims impacted via commercialized ML</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val serif">340+</div>
+      <div class="metric-label">Live stadium cameras deployed with real-time CV compliance</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val serif">9</div>
+      <div class="metric-label">Industry ML blogs &amp; peer-reviewed IEEE / ISLS publications</div>
+    </div>
+    <div class="metric-cell">
+      <div class="metric-val serif">10+ yrs</div>
+      <div class="metric-label">Enterprise AI from research prototypes to production scale</div>
+    </div>
+  </section>
+
+  <InkDivider />
+
+  <!-- Core Pillars -->
+  <section aria-labelledby="focus-heading">
+    <div class="section-header">
+      <h2 id="focus-heading" class="section-title">
+        Core Focus <span class="section-cn" aria-hidden="true">专长</span>
+      </h2>
+      <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">Strategy &rarr; Architecture &rarr; Production</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="pillar">
+        <div class="mono pillar-num">01</div>
+        <h3 class="pillar-title">Enterprise AI &amp; Agentic Strategy</h3>
+        <p class="pillar-body">
+          Advising senior executives on cloud-native AI roadmaps, technical discovery, and high-ROI proofs of concept across Gemini Enterprise, Agent Platform, and platform-agnostic enterprise stacks.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="mono pillar-num">02</div>
+        <h3 class="pillar-title">Production AIOps &amp; MLOps</h3>
+        <p class="pillar-body">
+          Operationalizing models and autonomous agents at enterprise volume — covering scalable data pipelines, automated evaluations, agent monitoring, regulatory compliance, and TPU/GPU cost optimization.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="mono pillar-num">03</div>
+        <h3 class="pillar-title">Applied Decision Systems</h3>
+        <p class="pillar-body">
+          Grounded in economics and econometrics: building real-world recommender engines, computer vision, document intelligence, and optimization models that drive durable commercial value.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <InkDivider />
+
+  <!-- Featured Anonymized Case Studies -->
+  <section aria-labelledby="work-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="work-heading" class="section-title">
+          Selected Case Studies <span class="section-cn" aria-hidden="true">案例</span>
+        </h2>
+        <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0.25rem;">
+          Production AI/ML systems across sports, media, financial services, healthcare, and insurance (client names anonymized).
+        </p>
+      </div>
+      <a href="/work" class="text-link mono" style="font-size:0.78rem;">All Case Studies &rarr;</a>
+    </div>
+
+    <div class="grid-3">
+      {featuredWork.map((item) => (
+        <a href={`/work/${item.id}`} class="paper-card paper-card-hover work-card">
+          <div class="work-card-top">
+            <span class="tag tag-cinnabar">{item.data.domain}</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">{item.data.year}</span>
+          </div>
+          <h3 class="work-card-title">{item.data.title}</h3>
+          <p class="work-card-client mono">{item.data.clientLabel}</p>
+          <p class="work-card-summary">{item.data.summary}</p>
+          <div class="work-card-metric">{item.data.headlineMetric}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <InkDivider />
+
+  <!-- Active Momentum: Notes + Lab side by side -->
+  <section aria-labelledby="momentum-heading">
+    <div class="section-header">
+      <div>
+        <h2 id="momentum-heading" class="section-title">
+          What I’m Exploring Now <span class="section-cn" aria-hidden="true">近作</span>
+        </h2>
+        <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:0.25rem;">
+          Short field notes and micro-projects on Gemini agents, Antigravity workflows, and platform-agnostic AIOps.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Short Writings -->
+      <div class="paper-card">
+        <div class="card-bar">
+          <span class="mono" style="font-size:0.75rem;color:var(--cinnabar);text-transform:uppercase;letter-spacing:0.12em;">Field Notes</span>
+          <a href="/notes" class="text-link mono" style="font-size:0.76rem;">All Notes &rarr;</a>
+        </div>
+        <div class="compact-list">
+          {recentNotes.map((note) => (
+            <a href={`/notes/${note.id}`} class="compact-item">
+              <div class="compact-item-head">
+                <span class="compact-item-title">{note.data.title}</span>
+                <span class="mono compact-item-date">{formatDate(note.data.pubDate)}</span>
+              </div>
+              <p class="compact-item-desc">{note.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Micro-Projects -->
+      <div class="paper-card">
+        <div class="card-bar">
+          <span class="mono" style="font-size:0.75rem;color:var(--cinnabar);text-transform:uppercase;letter-spacing:0.12em;">Lab &middot; Micro-Projects</span>
+          <a href="/lab" class="text-link mono" style="font-size:0.76rem;">All Projects &rarr;</a>
+        </div>
+        <div class="compact-list">
+          {featuredLab.map((proj) => (
+            <a href={`/lab/${proj.id}`} class="compact-item">
+              <div class="compact-item-head">
+                <span class="compact-item-title">{proj.data.title}</span>
+                <span class="tag">{proj.data.status}</span>
+              </div>
+              <p class="compact-item-desc">{proj.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <InkDivider />
+
+  <!-- Brief Background & Seal Colophon (Strictly Professional) -->
+  <section class="origin-section" aria-labelledby="origin-heading">
+    <div class="origin-text">
+      <div class="kicker" style="margin-bottom:0.65rem;">Perspective &amp; Mark</div>
+      <h2 id="origin-heading" class="section-title" style="margin-bottom:0.85rem;">
+        From Economics to AI Architecture — and the Seal
+      </h2>
+      <p style="color:var(--ink-secondary);margin-bottom:0.85rem;">
+        My path into machine learning began in college economics: I was fascinated by how mathematical models explain real-world behavior, which led me into econometrics and ultimately into applied AI/ML — building systems that uncover patterns directly from data and translate them into durable business decisions.
+      </p>
+      <p style="color:var(--ink-secondary);">
+        The red mark on this site is a traditional Chinese signature seal (<span class="cn-script">印章</span>) representing my name, <strong style="color:var(--ink);">李泰华</strong> — with family name <strong style="color:var(--ink);">李 (Li)</strong> along the right column, <strong style="color:var(--ink);">泰 (Tai)</strong> top-left, and <strong style="color:var(--ink);">华 (Hua)</strong> bottom-left — honoring my roots in Quanzhou, Fujian, paired with a clean Xuan-paper writing aesthetic.
+      </p>
+    </div>
+
+    <div class="origin-seal-card paper-card">
+      <img src="/img/seal.png" alt="Traditional Chinese seal 李泰华" class="seal-blend" width="112" height="112" />
+      <div class="mono" style="font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:0.75rem;">
+        <span class="cn-script" style="font-size:0.92rem;color:var(--ink);">李泰华</span><br />
+        Right: 李 &middot; Top-Left: 泰 &middot; Bottom-Left: 华
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 3rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    order: 2;
+  }
+
+  @media (min-width: 820px) {
+    .hero-copy {
+      order: 1;
+    }
+  }
+
+  .hero-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.3rem, 4.6vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    color: var(--ink-secondary);
+    font-style: italic;
+  }
+
+  .hero-lead {
+    font-size: 1.02rem;
+    color: var(--ink-secondary);
+    max-width: 56ch;
+    line-height: 1.72;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    padding-top: 0.35rem;
+  }
+
+  .hero-visual {
+    order: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 820px) {
+    .hero-visual {
+      order: 2;
+      justify-content: flex-end;
+    }
+  }
+
+  .portrait-wrap {
+    position: relative;
+    width: min(265px, 76vw);
+  }
+
+  .portrait-frame {
+    border: 1px solid var(--rule-strong);
+    padding: 6px;
+    background-color: var(--paper-sheet);
+    box-shadow: var(--portrait-shadow);
+  }
+
+  .portrait-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .seal-stamp {
+    position: absolute;
+    bottom: -14px;
+    left: -14px;
+    width: 62px;
+    height: 62px;
+    padding: 5px;
+    background-color: var(--paper-sheet);
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seal-stamp img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hero-colophon {
+    display: none;
+    padding-top: 0.35rem;
+  }
+
+  @media (min-width: 960px) {
+    .hero-colophon {
+      display: block;
+    }
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+    padding-top: 1.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (min-width: 768px) {
+    .metrics-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .metric-val {
+    font-size: 1.85rem;
+    font-weight: 500;
+    color: var(--cinnabar);
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-label {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pillar-num {
+    font-size: 0.76rem;
+    color: var(--cinnabar);
+  }
+
+  .pillar-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .pillar-body {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .work-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .work-card-title {
+    font-size: 1.18rem;
+    line-height: 1.28;
+    margin-top: 0.15rem;
+  }
+
+  .work-card-client {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .work-card-summary {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+    flex: 1;
+  }
+
+  .work-card-metric {
+    margin-top: 0.4rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--cinnabar);
+  }
+
+  .card-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .compact-item {
+    display: block;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    transition: opacity 0.18s ease;
+  }
+
+  .compact-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .compact-item:hover .compact-item-title {
+    color: var(--cinnabar);
+  }
+
+  .compact-item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .compact-item-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.18s ease;
+  }
+
+  .compact-item-date {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .compact-item-desc {
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .origin-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .origin-section {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
+      gap: 2.5rem;
+    }
+  }
+
+  .origin-seal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem 1.25rem;
+  }
+</style>

@@ -1,0 +1,336 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InkDivider from '../components/InkDivider.astro';
+import { industryExperience, academiaExperience, publications, education } from '../data/cv';
+---
+
+<BaseLayout
+  title="Curriculum Vitae — Taihua (Ray) Li"
+  description="Executive Curriculum Vitae of Taihua (Ray) Li — Google Cloud, Turnberry Solutions, Discover Financial Services, AWS, CCC Intelligent Solutions, Yale, and DePaul."
+>
+  <div class="cv-top">
+    <div>
+      <div class="kicker" style="margin-bottom:0.6rem;">Experience, Research &amp; Credentials</div>
+      <h1 class="page-h1">
+        Curriculum Vitae <span class="section-cn" aria-hidden="true">履历</span>
+      </h1>
+    </div>
+
+    <div class="no-print" style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+      <button type="button" id="print-cv-btn" class="btn-paper" onclick="window.print()">
+        Print / Save PDF
+      </button>
+      <a href="https://www.linkedin.com/in/taihuali/" target="_blank" rel="noopener noreferrer" class="btn-ink">
+        LinkedIn &#8599;
+      </a>
+    </div>
+  </div>
+
+  <!-- Section Filter -->
+  <div class="no-print filter-bar" style="margin-top:1.35rem;" role="tablist" aria-label="Filter CV sections">
+    <button type="button" class="filter-chip cv-tab active" data-sec="all">All Sections</button>
+    <button type="button" class="filter-chip cv-tab" data-sec="industry">Industry ({industryExperience.length})</button>
+    <button type="button" class="filter-chip cv-tab" data-sec="academia">Academia ({academiaExperience.length})</button>
+    <button type="button" class="filter-chip cv-tab" data-sec="publications">Publications ({publications.length})</button>
+    <button type="button" class="filter-chip cv-tab" data-sec="education">Education ({education.length})</button>
+  </div>
+
+  <InkDivider spacing="2rem" />
+
+  <!-- Industry -->
+  <section id="sec-industry" class="cv-section" aria-labelledby="h-industry">
+    <h2 id="h-industry" class="cv-h2">Industry</h2>
+    <div class="timeline">
+      {industryExperience.map((item) => (
+        <article class="timeline-row">
+          <div class="mono timeline-date">{item.period}</div>
+          <div class="timeline-body">
+            <h3 class="timeline-role">{item.role}</h3>
+            <div class="timeline-org">{item.organization} &middot; {item.location}</div>
+            <ul class="timeline-bullets">
+              {item.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Academia -->
+  <section id="sec-academia" class="cv-section" aria-labelledby="h-academia">
+    <InkDivider spacing="2.25rem" />
+    <h2 id="h-academia" class="cv-h2">Academia &amp; Teaching</h2>
+    <div class="timeline">
+      {academiaExperience.map((item) => (
+        <article class="timeline-row">
+          <div class="mono timeline-date">{item.period}</div>
+          <div class="timeline-body">
+            <h3 class="timeline-role">{item.role}</h3>
+            <div class="timeline-org">{item.organization} &middot; {item.location}</div>
+            <ul class="timeline-bullets">
+              {item.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="sec-publications" class="cv-section" aria-labelledby="h-publications">
+    <InkDivider spacing="2.25rem" />
+    <div class="section-header">
+      <h2 id="h-publications" class="cv-h2" style="margin-bottom:0;">Publications</h2>
+      <div class="no-print filter-bar">
+        <button type="button" class="filter-chip pub-filter active" data-type="all">All ({publications.length})</button>
+        <button type="button" class="filter-chip pub-filter" data-type="blog">Industry Blogs (3)</button>
+        <button type="button" class="filter-chip pub-filter" data-type="paper">Peer-Reviewed (6)</button>
+      </div>
+    </div>
+
+    <ol class="pub-list">
+      {publications.map((pub) => (
+        <li class="pub-item" data-type={pub.type}>
+          <span class="mono pub-year">{pub.year}</span>
+          <div>
+            <div class="pub-title">“{pub.title}”</div>
+            <div class="pub-authors" set:html={pub.authorsHtml} />
+            <div class="pub-meta">
+              <em>{pub.venue}</em>
+              <a href={pub.url} target="_blank" rel="noopener noreferrer" class="text-link mono" style="font-size:0.76rem;white-space:nowrap;">
+                {pub.linkLabel} &#8599;
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Education -->
+  <section id="sec-education" class="cv-section" aria-labelledby="h-education">
+    <InkDivider spacing="2.25rem" />
+    <h2 id="h-education" class="cv-h2">Education &amp; Credentials</h2>
+    <div class="edu-list">
+      {education.map((edu) => (
+        <div class="edu-row">
+          <div>
+            <div class="edu-cred">
+              <strong>{edu.credential}</strong>
+              {edu.honors && <span class="serif edu-honors"> &mdash; {edu.honors}</span>}
+            </div>
+            <div class="edu-inst">{edu.institution}</div>
+          </div>
+          <div class="edu-right mono">
+            {edu.detail && <span>{edu.detail}</span>}
+            {edu.certificateUrl && (
+              <a href={edu.certificateUrl} target="_blank" rel="noopener noreferrer" class="text-link">
+                Certificate PDF &#8599;
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cv-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .page-h1 {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+
+  .cv-h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  @media (min-width: 720px) {
+    .timeline-row {
+      grid-template-columns: 180px 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  .timeline-date {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding-top: 0.25rem;
+  }
+
+  .timeline-role {
+    font-family: var(--font-sans);
+    font-size: 1.03rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .timeline-org {
+    font-size: 0.9rem;
+    color: var(--cinnabar);
+    margin-top: 0.12rem;
+  }
+
+  .timeline-bullets {
+    margin: 0.65rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.91rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .timeline-bullets li + li {
+    margin-top: 0.38rem;
+  }
+
+  .pub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (min-width: 640px) {
+    .pub-item {
+      grid-template-columns: 64px 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  .pub-year {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding-top: 0.15rem;
+  }
+
+  .pub-title {
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-authors {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .pub-authors :global(.author-me) {
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+
+  .pub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-top: 0.25rem;
+  }
+
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .edu-row:last-child {
+    border-bottom: none;
+  }
+
+  .edu-cred {
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+
+  .edu-honors {
+    font-style: italic;
+    color: var(--ink-secondary);
+    font-weight: 400;
+  }
+
+  .edu-inst {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-top: 0.15rem;
+  }
+
+  .edu-right {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('.cv-tab');
+    const sections = ['industry', 'academia', 'publications', 'education'];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.sec;
+        sections.forEach((s) => {
+          const el = document.getElementById('sec-' + s);
+          if (el) el.style.display = target === 'all' || target === s ? '' : 'none';
+        });
+      });
+    });
+
+    const pubBtns = document.querySelectorAll('.pub-filter');
+    const pubItems = document.querySelectorAll('.pub-item');
+    pubBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pubBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.dataset.type;
+        pubItems.forEach((item) => {
+          item.style.display = type === 'all' || item.dataset.type === type ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
