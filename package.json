@@ -1,0 +1,22 @@
+{
+  "name": "taihuali.github.io",
+  "type": "module",
+  "version": "2.0.0",
+  "description": "Personal website, case studies, field notes, and AI/ML micro-projects of Taihua (Ray) Li.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TaihuaLi/taihuali.github.io.git"
+  },
+  "homepage": "https://taihuali.com",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  }
+}

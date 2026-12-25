@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InkDivider from '../../components/InkDivider.astro';
+
+const projects = (await getCollection('lab')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const categories = ['All', ...Array.from(new Set(projects.map((p) => p.data.category)))];
+---
+
+<BaseLayout
+  title="Lab & Micro-Projects | Taihua (Ray) Li"
+  description="Interactive micro-projects, Gemini agent & Antigravity cross-platform blueprints, and platform-agnostic AIOps tools built by Taihua (Ray) Li."
+>
+  <div class="kicker" style="margin-bottom:0.65rem;">Active Experiments &amp; Micro-Projects</div>
+  <h1 class="page-h1">
+    Lab <span class="section-cn" aria-hidden="true">实验坊</span>
+  </h1>
+  <p class="page-intro">
+    Small, focused tools, interactive explainers, and agentic workflow experiments I build to test ideas in the open, spanning Gemini &amp; Antigravity across platforms as well as platform-agnostic AIOps patterns.
+  </p>
+
+  <div class="filter-bar" style="margin-top:1.5rem;" role="tablist" aria-label="Filter lab projects">
+    {categories.map((cat, idx) => (
+      <button type="button" class={`filter-chip lab-filter ${idx === 0 ? 'active' : ''}`} data-cat={cat}>
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <InkDivider spacing="2rem" />
+
+  <div class="grid-2" id="lab-grid">
+    {projects.map((proj) => (
+      <a href={`/lab/${proj.id}`} class="paper-card paper-card-hover lab-card" data-cat={proj.data.category}>
+        <div class="lab-top">
+          <span class="tag tag-cinnabar">{proj.data.category}</span>
+          <span class="tag">{proj.data.status}</span>
+        </div>
+        <h2 class="lab-title">{proj.data.title}</h2>
+        <p class="lab-summary">{proj.data.summary}</p>
+        <div class="lab-stack">
+          {proj.data.stack.map((tech) => (
+            <span class="tag">{tech}</span>
+          ))}
+        </div>
+        <div class="lab-foot mono">
+          <span>Open experiment &rarr;</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-h1 {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-intro {
+    color: var(--ink-secondary);
+    max-width: 66ch;
+  }
+
+  .lab-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .lab-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .lab-title {
+    font-size: 1.3rem;
+    line-height: 1.28;
+  }
+
+  .lab-summary {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .lab-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .lab-foot {
+    margin-top: 0.35rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.76rem;
+    color: var(--cinnabar);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const btns = document.querySelectorAll('.lab-filter');
+    const cards = document.querySelectorAll('.lab-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach((card) => {
+          card.style.display = cat === 'All' || card.dataset.cat === cat ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

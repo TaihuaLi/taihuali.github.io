@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InkDivider from '../../components/InkDivider.astro';
+
+const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const domains = ['All', ...Array.from(new Set(studies.map((s) => s.data.domain)))];
+---
+
+<BaseLayout
+  title="Work & Case Studies | Taihua (Ray) Li"
+  description="Anonymized enterprise AI/ML architecture case studies across Agentic AI, MLOps, Computer Vision, Recommender Systems, Document AI, and Optimization."
+>
+  <div class="kicker" style="margin-bottom:0.65rem;">Architecture &amp; Outcomes</div>
+  <h1 class="page-h1">
+    Case Studies <span class="section-cn" aria-hidden="true">案例集</span>
+  </h1>
+  <p class="page-intro">
+    Selected enterprise AI/ML systems designed and shipped from research to production. Client names are intentionally anonymized to respect engagement confidentiality; architectural patterns and public-safe outcomes are highlighted below.
+  </p>
+
+  <div class="filter-bar" style="margin-top:1.5rem;" role="tablist" aria-label="Filter case studies by domain">
+    {domains.map((dom, idx) => (
+      <button
+        type="button"
+        class={`filter-chip work-filter ${idx === 0 ? 'active' : ''}`}
+        data-domain={dom}
+      >
+        {dom}
+      </button>
+    ))}
+  </div>
+
+  <InkDivider spacing="2rem" />
+
+  <div class="grid-2" id="work-grid">
+    {studies.map((study) => (
+      <a href={`/work/${study.id}`} class="paper-card paper-card-hover study-card" data-domain={study.data.domain}>
+        <div class="study-top">
+          <span class="tag tag-cinnabar">{study.data.domain}</span>
+          <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">{study.data.year}</span>
+        </div>
+        <h2 class="study-title">{study.data.title}</h2>
+        <div class="mono study-client">{study.data.clientLabel} &middot; via {study.data.employer}</div>
+        <p class="study-summary">{study.data.summary}</p>
+        <div class="study-foot">
+          <span class="mono study-metric">{study.data.headlineMetric}</span>
+          <span class="mono study-more">Read dossier &rarr;</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-h1 {
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-intro {
+    color: var(--ink-secondary);
+    max-width: 66ch;
+    font-size: 1rem;
+  }
+
+  .study-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .study-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .study-title {
+    font-size: 1.3rem;
+    line-height: 1.28;
+  }
+
+  .study-client {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .study-summary {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.62;
+    flex: 1;
+  }
+
+  .study-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .study-metric {
+    font-size: 0.76rem;
+    color: var(--cinnabar);
+  }
+
+  .study-more {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const btns = document.querySelectorAll('.work-filter');
+    const cards = document.querySelectorAll('.study-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const dom = btn.dataset.domain;
+        cards.forEach((card) => {
+          card.style.display = dom === 'All' || card.dataset.domain === dom ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

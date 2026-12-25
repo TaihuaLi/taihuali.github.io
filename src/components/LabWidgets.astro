@@ -1,0 +1,425 @@
+---
+interface Props {
+  widget: 'gradient-descent' | 'agentic-workflow' | 'aiops-readiness';
+}
+const { widget } = Astro.props;
+---
+
+{widget === 'gradient-descent' && (
+  <div class="widget-shell">
+    <div class="widget-top">
+      <span class="mono widget-label">Interactive Loss Surface &middot; Click anywhere to drop a starting point</span>
+      <span id="gd-readout" class="mono widget-readout">step 0 &middot; loss 0.00</span>
+    </div>
+    <div class="gd-canvas-wrap">
+      <canvas id="gd-canvas" width="640" height="320" aria-label="Interactive gradient descent visualization"></canvas>
+    </div>
+    <div class="widget-controls">
+      <label class="mono lr-label">
+        <span style="white-space:nowrap;">LR (&eta;)</span>
+        <input id="gd-lr" type="range" min="0.03" max="0.24" step="0.01" value="0.09" />
+        <span id="gd-lr-val">0.09</span>
+      </label>
+      <button id="gd-reset" type="button" class="filter-chip">Randomize Start</button>
+    </div>
+  </div>
+)}
+
+{widget === 'agentic-workflow' && (
+  <div class="widget-shell">
+    <div class="widget-top">
+      <span class="mono widget-label">Cross-Platform Agentic Flow &middot; Click any node to inspect the handoff</span>
+      <span id="wf-active-tag" class="tag tag-cinnabar">Gemini + Antigravity</span>
+    </div>
+    <div class="wf-grid" role="tablist" aria-label="Agentic workflow stages">
+      <button type="button" class="wf-node active" data-stage="intent">
+        <span class="mono wf-step">01</span>
+        <span class="wf-name">Intent &amp; Context</span>
+        <span class="wf-sub">Drive &middot; Docs &middot; Repos</span>
+      </button>
+      <button type="button" class="wf-node" data-stage="plan">
+        <span class="mono wf-step">02</span>
+        <span class="wf-name">Agentic Planning</span>
+        <span class="wf-sub">Gemini &middot; Antigravity</span>
+      </button>
+      <button type="button" class="wf-node" data-stage="exec">
+        <span class="mono wf-step">03</span>
+        <span class="wf-name">Tool Execution</span>
+        <span class="wf-sub">Code &middot; CLI &middot; Browser QA</span>
+      </button>
+      <button type="button" class="wf-node" data-stage="ship">
+        <span class="mono wf-step">04</span>
+        <span class="wf-name">Verify &amp; Publish</span>
+        <span class="wf-sub">CI/CD &middot; Guardrails</span>
+      </button>
+    </div>
+    <div id="wf-detail" class="wf-detail">
+      <div class="mono" style="font-size:0.74rem;color:var(--cinnabar);margin-bottom:0.35rem;">STAGE 01: GROUNDED CONTEXT</div>
+      <p style="font-size:0.92rem;color:var(--ink-secondary);line-height:1.65;">
+        Connect authentic source systems (Google Drive narratives, GitHub repositories, live documentation) via scoped OAuth tools rather than pasting stale copies. Grounding prevents hallucinated claims and keeps every artifact anchored to real work.
+      </p>
+    </div>
+  </div>
+)}
+
+{widget === 'aiops-readiness' && (
+  <div class="widget-shell">
+    <div class="widget-top">
+      <span class="mono widget-label">Platform-Agnostic Enterprise AIOps &amp; Agent Readiness Self-Check</span>
+      <span id="aiops-score" class="mono widget-readout">Score: 0 / 8</span>
+    </div>
+    <div class="aiops-grid" id="aiops-list">
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Versioned Eval Harness:</strong> Golden test sets run automatically before every prompt, tool, or model update.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Tool &amp; Data Scoping:</strong> Least-privilege OAuth/IAM boundaries per agent capability; zero hardcoded secrets.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Trace-Level Observability:</strong> Token latency, tool call failures, and reasoning trajectories logged end-to-end.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Model-Router Portability:</strong> Abstracted inference layer supporting model swaps across clouds and accelerators (TPU/GPU).</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Human-in-the-Loop Gates:</strong> Explicit approval checkpoints before irreversible external mutations or customer communications.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Cost &amp; Quota Guardrails:</strong> Per-workflow token budgets, caching, and fallback routing to lighter models.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Freshness &amp; Drift Checks:</strong> Automated ingestion monitoring for RAG indices, feature stores, and upstream schemas.</span></label>
+      <label class="aiops-item"><input type="checkbox" value="1" /> <span><strong>Regulatory &amp; Risk Auditability:</strong> Reproducible lineage for Model Risk Management, Legal, and Compliance sign-off.</span></label>
+    </div>
+    <div id="aiops-verdict" class="aiops-verdict">
+      Toggle the controls your production stack already enforces to assess Day-2 AIOps maturity.
+    </div>
+  </div>
+)}
+
+<style>
+  .widget-shell {
+    margin: 1.75rem 0;
+    padding: 1.35rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background-color: var(--paper);
+  }
+
+  .widget-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .widget-label {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .widget-readout {
+    font-size: 0.78rem;
+    color: var(--cinnabar);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gd-canvas-wrap {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--canvas-bg);
+  }
+
+  #gd-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .widget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+
+  .lr-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+  }
+
+  .lr-label input[type="range"] {
+    accent-color: var(--cinnabar);
+    width: 120px;
+  }
+
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .wf-node {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper-sheet);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .wf-node:hover,
+  .wf-node.active {
+    border-color: var(--cinnabar);
+    background: var(--cinnabar-soft);
+  }
+
+  .wf-step {
+    font-size: 0.7rem;
+    color: var(--cinnabar);
+  }
+
+  .wf-name {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .wf-sub {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .wf-detail {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-left: 2px solid var(--cinnabar);
+    background: var(--paper-sheet);
+  }
+
+  .aiops-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 680px) {
+    .aiops-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .aiops-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper-sheet);
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .aiops-item input {
+    margin-top: 0.25rem;
+    accent-color: var(--cinnabar);
+    flex-shrink: 0;
+  }
+
+  .aiops-item strong {
+    color: var(--ink);
+  }
+
+  .aiops-verdict {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--cinnabar);
+    background: var(--paper-sheet);
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+</style>
+
+<script is:inline>
+  // 1. Gradient Descent Interactive Canvas
+  (function () {
+    const canvas = document.getElementById('gd-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const lrSlider = document.getElementById('gd-lr');
+    const lrVal = document.getElementById('gd-lr-val');
+    const readout = document.getElementById('gd-readout');
+    const resetBtn = document.getElementById('gd-reset');
+
+    const lossFn = (x, y) => 0.42 * (x - 0.55) ** 2 + 1.15 * (y + 0.15) ** 2 + 0.35 * Math.sin(x * 1.35) * Math.cos(y * 1.4);
+    const gradFn = (x, y) => [
+      0.84 * (x - 0.55) + 0.35 * 1.35 * Math.cos(x * 1.35) * Math.cos(y * 1.4),
+      2.30 * (y + 0.15) - 0.35 * 1.4 * Math.sin(x * 1.35) * Math.sin(y * 1.4),
+    ];
+
+    const toCanvas = (x, y) => [((x + 2.6) / 5.2) * canvas.width, ((1.8 - y) / 3.6) * canvas.height];
+    const fromCanvas = (px, py) => [(px / canvas.width) * 5.2 - 2.6, 1.8 - (py / canvas.height) * 3.6];
+
+    let path = [];
+    let timer = null;
+
+    function draw() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const levels = [0.05, 0.25, 0.55, 0.95, 1.5, 2.2, 3.1, 4.2, 5.5];
+      const cols = 74, rows = 42;
+      const dx = 5.2 / cols, dy = 3.6 / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = -2.6 + (c + 0.5) * dx;
+          const y = 1.8 - (r + 0.5) * dy;
+          const v = lossFn(x, y);
+          if (levels.some((lv) => Math.abs(v - lv) < 0.08)) {
+            const [px, py] = toCanvas(x, y);
+            ctx.fillStyle = isDark ? 'rgba(239, 233, 220, 0.15)' : 'rgba(27, 24, 21, 0.14)';
+            ctx.beginPath();
+            ctx.arc(px, py, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      const [mx, my] = toCanvas(0.32, -0.15);
+      ctx.strokeStyle = isDark ? 'rgba(239, 233, 220, 0.3)' : 'rgba(27, 24, 21, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mx - 6, my); ctx.lineTo(mx + 6, my);
+      ctx.moveTo(mx, my - 6); ctx.lineTo(mx, my + 6);
+      ctx.stroke();
+
+      if (path.length > 0) {
+        const accent = isDark ? '#E0584A' : '#B62920';
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        path.forEach(([x, y], i) => {
+          const [px, py] = toCanvas(x, y);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        path.forEach(([x, y], i) => {
+          if (i % 3 === 0 || i === path.length - 1) {
+            const [px, py] = toCanvas(x, y);
+            ctx.fillStyle = i === path.length - 1 ? accent : (isDark ? '#EFE9DC' : '#1B1815');
+            ctx.beginPath();
+            ctx.arc(px, py, i === path.length - 1 ? 5 : 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        const cur = path[path.length - 1];
+        readout.textContent = `step ${path.length - 1} · loss ${lossFn(cur[0], cur[1]).toFixed(2)}`;
+      }
+    }
+
+    function stepLoop() {
+      const lr = parseFloat(lrSlider.value);
+      const last = path[path.length - 1];
+      const [gx, gy] = gradFn(last[0], last[1]);
+      draw();
+      if (path.length < 75 && Math.hypot(gx, gy) > 0.015) {
+        path.push([
+          Math.max(-2.55, Math.min(2.55, last[0] - lr * gx)),
+          Math.max(-1.75, Math.min(1.75, last[1] - lr * gy)),
+        ]);
+        timer = setTimeout(() => requestAnimationFrame(stepLoop), 42);
+      }
+    }
+
+    function startFrom(x0, y0) {
+      if (timer) clearTimeout(timer);
+      path = [[x0, y0]];
+      stepLoop();
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const [x, y] = fromCanvas(((e.clientX - rect.left) / rect.width) * canvas.width, ((e.clientY - rect.top) / rect.height) * canvas.height);
+      startFrom(x, y);
+    });
+
+    lrSlider.addEventListener('input', () => {
+      lrVal.textContent = parseFloat(lrSlider.value).toFixed(2);
+      if (path.length) startFrom(path[0][0], path[0][1]);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      const pts = [[-2.1, 1.3], [-1.9, -1.25], [2.2, 1.2], [-0.45, 1.5]];
+      const p = pts[Math.floor(Math.random() * pts.length)];
+      startFrom(p[0], p[1]);
+    });
+
+    window.addEventListener('themechange', draw);
+    startFrom(-2.05, 1.25);
+  })();
+
+  // 2. Agentic Workflow Interactive Diagram
+  (function () {
+    const detail = document.getElementById('wf-detail');
+    if (!detail) return;
+    const stages = {
+      intent: {
+        title: 'STAGE 01: GROUNDED CONTEXT',
+        body: 'Connect authentic source systems (Google Drive narratives, GitHub repositories, live documentation) via scoped OAuth tools rather than pasting stale copies. Grounding prevents hallucinated claims and keeps every artifact anchored to real work.',
+      },
+      plan: {
+        title: 'STAGE 02: AGENTIC PLANNING & DECOMPOSITION',
+        body: 'Use Gemini and Antigravity to synthesize unstructured inputs into an explicit architecture plan, surface tradeoffs (privacy, NDA anonymization, stack selection), and align with human judgment before writing production code.',
+      },
+      exec: {
+        title: 'STAGE 03: MULTI-TOOL EXECUTION & SELF-VERIFICATION',
+        body: 'Execute across terminal, filesystem, code generation, and headless browser visual QA in a tight loop, catching layout flaws, mobile breakpoints, EXIF leaks, and broken links automatically rather than manually.',
+      },
+      ship: {
+        title: 'STAGE 04: CI/CD & DAY-2 GUARDRAILS',
+        body: 'Ship through repeatable pipelines (GitHub Actions, static builds, clean Markdown content collections) so adding the next note or micro-project takes under two minutes from any device.',
+      },
+    };
+
+    document.querySelectorAll('.wf-node').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wf-node').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const info = stages[btn.dataset.stage];
+        detail.innerHTML = `<div class="mono" style="font-size:0.74rem;color:var(--cinnabar);margin-bottom:0.35rem;">${info.title}</div><p style="font-size:0.92rem;color:var(--ink-secondary);line-height:1.65;">${info.body}</p>`;
+      });
+    });
+  })();
+
+  // 3. Platform-Agnostic AIOps Readiness Checker
+  (function () {
+    const list = document.getElementById('aiops-list');
+    if (!list) return;
+    const scoreEl = document.getElementById('aiops-score');
+    const verdictEl = document.getElementById('aiops-verdict');
+
+    function update() {
+      const checked = list.querySelectorAll('input:checked').length;
+      scoreEl.textContent = `Score: ${checked} / 8`;
+      if (checked === 0) {
+        verdictEl.textContent = 'Toggle the controls your production stack already enforces to assess Day-2 AIOps maturity.';
+      } else if (checked <= 3) {
+        verdictEl.textContent = 'Prototype Stage: Great for rapid PoCs, but add automated evals, scoped permissions, and trace logging before scaling to enterprise users.';
+      } else if (checked <= 6) {
+        verdictEl.textContent = 'Production Pilot: Solid foundation. Closing cost governance, portability, and MRM auditability will unlock broader executive adoption.';
+      } else {
+        verdictEl.textContent = 'Enterprise-Ready AIOps: High operational rigor across reliability, governance, and cost-controlled scale.';
+      }
+    }
+
+    list.addEventListener('change', update);
+  })();
+</script>

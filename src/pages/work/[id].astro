@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InkDivider from '../../components/InkDivider.astro';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('work');
+  return studies.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Taihua (Ray) Li`}
+  description={entry.data.summary}
+  currentPath="/work"
+>
+  <a href="/work" class="mono back-link">&larr; All Case Studies</a>
+
+  <header class="dossier-head">
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.85rem;">
+      <span class="tag tag-cinnabar">{entry.data.domain}</span>
+      <span class="tag">{entry.data.year}</span>
+      <span class="tag">{entry.data.employer}</span>
+    </div>
+
+    <h1 class="dossier-title">{entry.data.title}</h1>
+    <p class="mono dossier-client">Engagement Profile: {entry.data.clientLabel}</p>
+
+    <div class="dossier-meta paper-card">
+      <div>
+        <div class="mono meta-k">Headline Outcome</div>
+        <div class="meta-v" style="color:var(--cinnabar);font-weight:500;">{entry.data.headlineMetric}</div>
+      </div>
+      <div>
+        <div class="mono meta-k">Core Architecture &amp; Stack</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.25rem;">
+          {entry.data.stack.map((tech) => (
+            <span class="tag">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <InkDivider spacing="2rem" />
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  {entry.data.publicLinkUrl && (
+    <div class="public-ref paper-card">
+      <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">Related Public Artifact</span>
+      <a href={entry.data.publicLinkUrl} target="_blank" rel="noopener noreferrer" class="text-link" style="font-weight:500;">
+        {entry.data.publicLinkLabel || 'View Published Reference'} &#8599;
+      </a>
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: var(--cinnabar);
+  }
+
+  .dossier-title {
+    font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .dossier-client {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.35rem;
+  }
+
+  .dossier-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 720px) {
+    .dossier-meta {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  .meta-k {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .meta-v {
+    font-size: 0.96rem;
+  }
+
+  .public-ref {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+</style>
