@@ -13,7 +13,7 @@ featured: false
 
 ## Business Context
 
-Traditional auto insurance claim assessment required slow, manual multi-party inspections across adjusters, repair shops, and carriers. Legacy rule-based engines suffered from an **18% false positive rate** when classifying whether a damaged vehicle was a total loss versus repairable — causing unnecessary reimbursement friction for policyholders and excess claims cost for carriers.
+Traditional auto insurance claim assessment required slow, manual multi-party inspections across adjusters, repair shops, and carriers. Legacy rule-based engines suffered from an **18% false positive rate** when classifying whether a damaged vehicle was a total loss versus repairable, causing unnecessary reimbursement friction for policyholders and excess claims cost for carriers.
 
 ## Architecture & Approach
 

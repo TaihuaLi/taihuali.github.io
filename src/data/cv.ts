@@ -42,7 +42,7 @@ export const industryExperience: ExperienceItem[] = [
     location: 'Chicago, IL',
     period: 'Sep 2024 – Jan 2026',
     bullets: [
-      'Jumpstarted and led the AI/ML consulting practice within the AI, Data & Insights division — defining scoping, solution delivery standards, and roadmap adoption.',
+      'Jumpstarted and led the AI/ML consulting practice within the AI, Data & Insights division, defining scoping, solution delivery standards, and roadmap adoption.',
       'Advised Fortune 500 enterprises across healthcare, financial services, and insurance on AI/ML and GenAI adoption for business operations and research.',
       'Recruited data scientists and engineers delivering multi-cloud AI/ML solutions across AWS, GCP, Azure, and NVIDIA ecosystems.',
     ],

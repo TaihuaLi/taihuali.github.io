@@ -1,6 +1,6 @@
 ---
 title: "Platform-Agnostic AIOps: Moving Enterprise Agents Beyond the Demo"
-summary: "Five architectural invariants that separate durable enterprise AI and agentic systems from fragile prototypes — regardless of cloud provider or foundation model."
+summary: "Five architectural invariants that separate durable enterprise AI and agentic systems from fragile prototypes, regardless of cloud provider or foundation model."
 pubDate: 2026-12-20
 category: "Platform-Agnostic"
 tags: ["AIOps", "MLOps", "Enterprise AI", "Architecture"]
@@ -15,7 +15,7 @@ Regardless of whether an organization builds on Google Cloud, AWS, Azure, or hyb
 
 ## 1. Treat Evals as CI, Not an Afterthought
 
-Prompts, retrieval indices, and tool definitions drift quietly. Every production agent needs a versioned golden evaluation set that runs automatically in CI — checking grounding, tool-selection accuracy, latency, and refusal boundaries before rollout.
+Prompts, retrieval indices, and tool definitions drift quietly. Every production agent needs a versioned golden evaluation set that runs automatically in CI to check grounding, tool-selection accuracy, latency, and refusal boundaries before rollout.
 
 ## 2. Scope Tool Permissions Like Microservices
 
@@ -31,7 +31,7 @@ Foundation models and hardware economics evolve quarterly. Decoupling business l
 
 ## 5. Build Auditability In for Regulated Environments
 
-In financial services, healthcare, and insurance, Model Risk Management (MRM), Legal, and Compliance are not late-stage blockers — they are design inputs. Reproducible lineage across data pipelines, model versions, and evaluation reports dramatically accelerates approval timelines.
+In financial services, healthcare, and insurance, Model Risk Management (MRM), Legal, and Compliance are not late-stage blockers; they are design inputs. Reproducible lineage across data pipelines, model versions, and evaluation reports dramatically accelerates approval timelines.
 
 ---
 

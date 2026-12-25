@@ -13,7 +13,7 @@ featured: true
 
 ## Business Context
 
-A major North American professional ice hockey league sought to elevate live game broadcasts by giving viewers clear, real-time explanations of *why* a given shot became a high-danger scoring opportunity — moving beyond simple shot counts into interpretable, on-ice storytelling.
+A major North American professional ice hockey league sought to elevate live game broadcasts by giving viewers clear, real-time explanations of *why* a given shot became a high-danger scoring opportunity, moving beyond simple shot counts into interpretable, on-ice storytelling.
 
 ## Technical Challenge
 

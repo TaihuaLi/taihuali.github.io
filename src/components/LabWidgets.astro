@@ -54,7 +54,7 @@ const { widget } = Astro.props;
       </button>
     </div>
     <div id="wf-detail" class="wf-detail">
-      <div class="mono" style="font-size:0.74rem;color:var(--cinnabar);margin-bottom:0.35rem;">STAGE 01 &mdash; GROUNDED CONTEXT</div>
+      <div class="mono" style="font-size:0.74rem;color:var(--cinnabar);margin-bottom:0.35rem;">STAGE 01: GROUNDED CONTEXT</div>
       <p style="font-size:0.92rem;color:var(--ink-secondary);line-height:1.65;">
         Connect authentic source systems (Google Drive narratives, GitHub repositories, live documentation) via scoped OAuth tools rather than pasting stale copies. Grounding prevents hallucinated claims and keeps every artifact anchored to real work.
       </p>
@@ -372,19 +372,19 @@ const { widget } = Astro.props;
     if (!detail) return;
     const stages = {
       intent: {
-        title: 'STAGE 01 — GROUNDED CONTEXT',
+        title: 'STAGE 01: GROUNDED CONTEXT',
         body: 'Connect authentic source systems (Google Drive narratives, GitHub repositories, live documentation) via scoped OAuth tools rather than pasting stale copies. Grounding prevents hallucinated claims and keeps every artifact anchored to real work.',
       },
       plan: {
-        title: 'STAGE 02 — AGENTIC PLANNING & DECOMPOSITION',
+        title: 'STAGE 02: AGENTIC PLANNING & DECOMPOSITION',
         body: 'Use Gemini and Antigravity to synthesize unstructured inputs into an explicit architecture plan, surface tradeoffs (privacy, NDA anonymization, stack selection), and align with human judgment before writing production code.',
       },
       exec: {
-        title: 'STAGE 03 — MULTI-TOOL EXECUTION & SELF-VERIFICATION',
-        body: 'Execute across terminal, filesystem, code generation, and headless browser visual QA in a tight loop — catching layout flaws, mobile breakpoints, EXIF leaks, and broken links automatically rather than manually.',
+        title: 'STAGE 03: MULTI-TOOL EXECUTION & SELF-VERIFICATION',
+        body: 'Execute across terminal, filesystem, code generation, and headless browser visual QA in a tight loop, catching layout flaws, mobile breakpoints, EXIF leaks, and broken links automatically rather than manually.',
       },
       ship: {
-        title: 'STAGE 04 — CI/CD & DAY-2 GUARDRAILS',
+        title: 'STAGE 04: CI/CD & DAY-2 GUARDRAILS',
         body: 'Ship through repeatable pipelines (GitHub Actions, static builds, clean Markdown content collections) so adding the next note or micro-project takes under two minutes from any device.',
       },
     };
@@ -412,11 +412,11 @@ const { widget } = Astro.props;
       if (checked === 0) {
         verdictEl.textContent = 'Toggle the controls your production stack already enforces to assess Day-2 AIOps maturity.';
       } else if (checked <= 3) {
-        verdictEl.textContent = 'Prototype Stage — Great for rapid PoCs, but add automated evals, scoped permissions, and trace logging before scaling to enterprise users.';
+        verdictEl.textContent = 'Prototype Stage: Great for rapid PoCs, but add automated evals, scoped permissions, and trace logging before scaling to enterprise users.';
       } else if (checked <= 6) {
-        verdictEl.textContent = 'Production Pilot — Solid foundation; closing cost governance, portability, and MRM auditability will unlock broader executive adoption.';
+        verdictEl.textContent = 'Production Pilot: Solid foundation. Closing cost governance, portability, and MRM auditability will unlock broader executive adoption.';
       } else {
-        verdictEl.textContent = 'Enterprise-Ready AIOps — High operational rigor across reliability, governance, and cost-controlled scale.';
+        verdictEl.textContent = 'Enterprise-Ready AIOps: High operational rigor across reliability, governance, and cost-controlled scale.';
       }
     }
 

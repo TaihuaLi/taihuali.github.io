@@ -11,7 +11,7 @@ featured: true
 
 ## Why This Exists
 
-Building high-craft software or technical strategy rarely happens inside a single app. This blueprint maps the four-stage handoff I use with **Gemini** and **Antigravity** across platforms — keeping source context grounded, human review explicit, and verification automated.
+Building high-craft software or technical strategy rarely happens inside a single app. This blueprint maps the four-stage handoff I use with **Gemini** and **Antigravity** across platforms, keeping source context grounded, human review explicit, and verification automated.
 
 ## Design Notes
 

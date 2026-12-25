@@ -7,7 +7,7 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Taihua (Ray) Li — Field Notes',
+    title: 'Taihua (Ray) Li | Field Notes',
     description: 'Short writings on Gemini agents, Antigravity workflows, enterprise AIOps, and applied ML architecture.',
     site: context.site,
     items: notes.map((note) => ({

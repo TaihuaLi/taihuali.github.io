@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Taihua (Ray) Li — AI Outcome Customer Engineer at Google Cloud. Enterprise AI strategy, Agentic AI & AIOps, architecture case studies, field notes, and micro-projects.',
+  description = 'Taihua (Ray) Li, AI Outcome Customer Engineer at Google Cloud. Enterprise AI strategy, Agentic AI & AIOps, anonymized architecture case studies, field notes, and micro-projects.',
   currentPath = Astro.url.pathname,
 } = Astro.props;
 
@@ -39,7 +39,7 @@ const isCurrent = (href: string) => {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="alternate" type="application/rss+xml" title="Taihua Li — Field Notes" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Taihua Li | Field Notes" href="/rss.xml" />
 
     <!-- Open Graph / LinkedIn / Social Preview -->
     <meta property="og:type" content="website" />
@@ -79,7 +79,7 @@ const isCurrent = (href: string) => {
 
     <header class="site-header">
       <div class="header-inner">
-        <a href="/" class="brand-link" aria-label="Taihua Li — Home">
+        <a href="/" class="brand-link" aria-label="Taihua Li Home">
           <img src="/img/seal.png" alt="李泰华 seal" class="brand-seal seal-blend" width="30" height="30" />
           <span class="brand-name">Taihua Li</span>
         </a>
@@ -121,6 +121,13 @@ const isCurrent = (href: string) => {
               <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
             </svg>
           </a>
+          <a
+            href="/v1/"
+            class="version-toggle mono"
+            title="Switch to the previous version of taihuali.com"
+          >
+            Previous Version
+          </a>
           <button
             id="theme-toggle"
             type="button"
@@ -157,6 +164,7 @@ const isCurrent = (href: string) => {
             {item.label}
           </a>
         ))}
+        <a href="/v1/" style="color: var(--ink-muted);">Previous Version &#8599;</a>
       </nav>
     </header>
 

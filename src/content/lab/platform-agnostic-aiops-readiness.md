@@ -11,6 +11,6 @@ featured: true
 
 ## Motivation
 
-During executive workshops and architecture reviews, teams often ask the same question: *"Our prototype works great in a demo — what actually needs to be true before we put this in front of enterprise customers?"*
+During executive workshops and architecture reviews, teams often ask the same question: *"Our prototype works great in a demo. What actually needs to be true before we put this in front of enterprise customers?"*
 
 This lightweight, cloud-agnostic checklist distills the eight operational controls that show up repeatedly across regulated financial services, healthcare, insurance, and cloud-scale deployments.

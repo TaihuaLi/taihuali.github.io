@@ -1,6 +1,6 @@
 ---
 title: "Interactive Gradient Descent & Learning-Rate Explorer"
-summary: "A lightweight HTML5 Canvas loss-surface explorer built to replace a legacy 4 MB GIF — click anywhere on the contour terrain to observe optimization paths and learning-rate sensitivity."
+summary: "A lightweight HTML5 Canvas loss-surface explorer built to replace a legacy 4 MB GIF. Click anywhere on the contour terrain to observe optimization paths and learning-rate sensitivity."
 date: 2026-12-18
 category: "ML Foundations"
 stack: ["HTML5 Canvas", "Numerical Optimization", "Vanilla JS"]
