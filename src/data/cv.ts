@@ -59,7 +59,7 @@ export const industryExperience: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Senior Data Scientist (Team Lead) & Data Scientist',
+    role: 'Senior Data Scientist (Team Lead)',
     organization: 'Amazon Web Services (AWS)',
     location: 'Chicago, IL',
     period: 'Oct 2019 – Apr 2023',
@@ -78,15 +78,6 @@ export const industryExperience: ExperienceItem[] = [
       'Built and commercialized Predictive Method of Inspection (FNOL total-loss prediction), reducing false positive rates from 18% to 10% across a product processing 12M+ auto claims annually.',
       'Improved real-time damaged-parts prediction for Smart Estimate (60% estimate-writing efficiency improvement) and vehicle landmark alignment for patented damage heatmap technology (US Patent #9,886,771).',
       'Architected an enterprise AWS data lake and automated ML training/deployment pipelines (Python, Spark, Airflow, Luigi, Kafka, Docker) wrangling 10TB+ monthly.',
-    ],
-  },
-  {
-    role: 'Lead Data Science Instructor (Part-Time)',
-    organization: 'General Assembly',
-    location: 'Chicago, IL',
-    period: 'Apr 2019 – Jun 2019',
-    bullets: [
-      'Led the 3-month Data Science Bootcamp cohort covering end-to-end data science workflow, Python, statistics, linear algebra, machine learning, and NLP.',
     ],
   },
 ];

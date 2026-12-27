@@ -42,7 +42,7 @@ date: 2026-12-26
 category: "Gemini & Antigravity" # Gemini & Antigravity | Platform-Agnostic | ML Foundations
 stack: ["Gemini", "Python"]
 status: "Active Experiment" # Live Interactive | Blueprint | Active Experiment
-widget: "none" # none | gradient-descent | agentic-workflow | aiops-readiness
+widget: "none" # none | agentic-workflow | aiops-readiness
 repoUrl: "https://github.com/TaihuaLi/your-repo"
 featured: true
 ---

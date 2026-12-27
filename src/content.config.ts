@@ -25,7 +25,7 @@ const lab = defineCollection({
     category: z.enum(['Gemini & Antigravity', 'Platform-Agnostic', 'ML Foundations']),
     stack: z.array(z.string()).default([]),
     status: z.enum(['Live Interactive', 'Blueprint', 'Active Experiment']).default('Active Experiment'),
-    widget: z.enum(['none', 'gradient-descent', 'agentic-workflow', 'aiops-readiness']).default('none'),
+    widget: z.enum(['none', 'agentic-workflow', 'aiops-readiness']).default('none'),
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
     featured: z.boolean().default(false),
